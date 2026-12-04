@@ -14,6 +14,7 @@ export default function Typed() {
         "and a neurodivergent person",
       ]}
       repeat={Infinity}
+      
     ></TypeAnimation>
   );
 }

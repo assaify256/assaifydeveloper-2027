@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import Photo from "@/public/Photo.png";
+import Photo2 from "@/public/Photo-2.jpg";
 import Typed from "./typed";
 import {
   DropdownMenu,
@@ -11,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { AtSign, Mail, MapPin, Menu } from "lucide-react";
 
 export default function Home() {
   return (
@@ -56,7 +57,7 @@ export default function Home() {
               <a href="#">Home</a>
             </li>
             <li className="hover:text-[#e9c46a] transition duration-300">
-              <a href="#">About</a>
+              <a href="#about-me">About</a>
             </li>
             <li className="hover:text-[#e9c46a] transition duration-300">
               <a href="#">Resume</a>
@@ -82,16 +83,6 @@ export default function Home() {
             <Typed />
           </p>
         </div>
-        {/* <div className="flex flex-col items-center md:basis-2/5 justify-center">
-          <div className="flex aspect-square w-3/5 md:m-8 rounded-[10%] bg-[#e9c46a] overflow-hidden">
-            <Image
-              alt="Ziyan's Photo"
-              src={Photo}
-              loading="eager"
-              className="object-cover w-full"
-            />
-          </div>
-        </div> */}
         <div className="flex flex-col overflow-hidden rounded-[10%] aspect-square  w-3/4 md:w-2/5 md:max-w-96 bg-[#e9c46a]">
           <Image
             alt="Ziyan's Photo"
@@ -101,7 +92,44 @@ export default function Home() {
           />
         </div>
       </div>
-      <div className="bg-teal-50 h-148"></div>
+      <div id="about-me" className="flex bg-sky-50 h-148">
+        <Image
+          alt="Second Image"
+          src={Photo2}
+          className="w-auto h-148 opacity-50"
+        />
+        <div className="p-20">
+          <h2 className="text-4xl mb-4">About Me</h2>
+          <p className="text-justify indent-16 mb-4">
+            Ziyan is a late-diagnosed person with Autism and ADHD. Had
+            relatively strong math and physics in High School, he had ever
+            pursued Engineering Physics Undergraduate Program at Institut
+            Teknologi Sepuluh Nopember Surabaya. He had difficulty in studying
+            in formal settings, that lead into his AuDHD diagnosis. He tried to
+            help himself by creating an app for managing his productivity, that
+            made he had interest in web development field for helping people
+            with the similar condition in the future.
+          </p>
+          <p className="text-justify indent-16 mb-4">
+            He is currently undergoing an online undergraduate program, a
+            bachelor of Science in Information Technology at International Open
+            University. Besides coding, as a neurodivergent person, he likes to
+            learn and explore new things related to his special interests. He
+            also likes to play single player video games. He is currently
+            learning some of the foreign languages, like Arabic and German,
+            hoping for getting new opportunities abroad.
+          </p>
+          <p className="flex items-center mb-4">
+            <MapPin size={36} strokeWidth={1} className="text-red-700 mr-4" />
+            Malang City, East Java, Indonesia
+          </p>
+          <p className="flex items-center">
+            <Mail size={36} strokeWidth={1} className="text-blue-800 mr-4" />
+            assaify.ziyan@assaifydeveloper.com
+          </p>
+        </div>
+      </div>
+      <div className="h-148"></div>
     </main>
   );
 }

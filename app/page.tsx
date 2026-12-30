@@ -5,6 +5,7 @@ import Photo2 from "@/public/Photo-2.jpg";
 import EduDoodle from "@/public/Pastel School Science Doodle Pattern.png";
 import JobDoodle from "@/public/Pastel Career Doodle Wallpaper.png";
 import Typed from "./typed";
+import TheradeskLogo from "@/public/thera-desk-icon.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,6 +23,12 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+import {
+  DetailedHTMLProps,
+  ForwardRefExoticComponent,
+  ImgHTMLAttributes,
+} from "react";
+import PortfolioCard from "@/components/custom/card-portfolio";
 
 export default function Home() {
   return (
@@ -209,11 +216,37 @@ export default function Home() {
           <TabsContent
             value="all"
             className="p-4 grid md:grid-cols-3 grid-cols-1 gap-6 max-h-144 overflow-y-scroll scrollbar-thumb-blue-700"
-          ></TabsContent>
+          >
+            <PortfolioCard
+              Image={
+                <Image
+                  alt="Thera Desk logo"
+                  className="object-cover w-fit h-3/4"
+                  src={TheradeskLogo}
+                />
+              }
+              title="TheraDesk"
+              description="Psychologist and psychiatrist appointment app"
+              stack={["Next js"]}
+            />
+          </TabsContent>
           <TabsContent
             value="front-end"
             className="p-4 grid md:grid-cols-3 grid-cols-1 gap-6 max-h-144 overflow-y-scroll"
-          ></TabsContent>
+          >
+            <PortfolioCard
+              Image={
+                <Image
+                  alt="Thera Desk logo"
+                  className="object-cover w-fit h-3/4"
+                  src={TheradeskLogo}
+                />
+              }
+              title="TheraDesk"
+              description="Psychologist and psychiatrist appointment app"
+               stack={["Next js"]}
+            />
+          </TabsContent>
           <TabsContent
             value="full-stack"
             className="p-4 grid md:grid-cols-3 grid-cols-1 gap-6 max-h-144 overflow-y-scroll"
@@ -321,27 +354,3 @@ function ServiceBlock({ name }: { name: string }) {
   );
 }
 
-function PortfolioCard() {
-  return (
-    <Card className="flex flex-col h-96 p-0 gap-0 border-zinc-800 border-2">
-      <CardHeader className="bg-gray-300 flex-2 flex flex-col items-center justify-center">
-        <Globe className="text-blue-400 size-14" />
-      </CardHeader>
-      <CardFooter className="flex-1 m-0 flex flex-col">
-        <h3 className="text-lg font-semibold text-slate-900">
-          Retail Analytics Dashboard
-        </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
-          Real-time sales funnel and inventory tracking built for fast store
-          reporting.
-        </p>
-        <ul className="my-4 flex flex-wrap gap-1.5 text-xs font-medium text-slate-700">
-          <li className="rounded-md bg-slate-200 px-2.5 py-1">Next.js</li>
-          <li className="rounded-md bg-slate-200 px-2.5 py-1">Tailwind CSS</li>
-          <li className="rounded-md bg-slate-200 px-2.5 py-1">TypeScript</li>
-        </ul>
-        <Button className="w-full bg-cyan-600">Details</Button>
-      </CardFooter>
-    </Card>
-  );
-}

@@ -9,7 +9,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { ProjectModalContent } from "./project-modal-content";
 import Link from "next/link";
 
 export default function PortfolioCard({
